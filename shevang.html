@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shevang — Design & Digital for Businesses</title>
+  <meta name="description" content="I help businesses fix the gap between what they offer and how they show up online. Websites, landing pages, UI, video, and branding.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --coral: #D85A30;
+      --navy: #1E2B3C;
+      --text-primary: #111;
+      --text-secondary: #555;
+      --text-tertiary: #999;
+      --border: rgba(0,0,0,0.1);
+      --border-medium: rgba(0,0,0,0.15);
+      --bg: #fff;
+      --bg-secondary: #F8F8F7;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --text-primary: #F0EEE9;
+        --text-secondary: #A8A49D;
+        --text-tertiary: #666;
+        --border: rgba(255,255,255,0.1);
+        --border-medium: rgba(255,255,255,0.15);
+        --bg: #111;
+        --bg-secondary: #1A1A18;
+      }
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text-primary);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .site { max-width: 760px; margin: 0 auto; padding: 0 1.5rem; }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 0;
+      border-bottom: 0.5px solid var(--border);
+      position: sticky;
+      top: 0;
+      background: var(--bg);
+      z-index: 100;
+    }
+    .nav-name { font-size: 15px; font-weight: 500; color: var(--text-primary); text-decoration: none; }
+    .nav-links { display: flex; gap: 20px; align-items: center; }
+    .nav-links a { font-size: 14px; color: var(--text-secondary); text-decoration: none; transition: color 0.15s; }
+    .nav-links a:hover { color: var(--text-primary); }
+    .nav-cta { background: var(--navy); color: #fff !important; padding: 7px 14px; border-radius: var(--radius-md); font-size: 13px; font-weight: 500; }
+    .nav-cta:hover { opacity: 0.85; }
+
+    .hero { padding: 4rem 0 3rem; border-bottom: 0.5px solid var(--border); }
+    .eyebrow { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--coral); font-weight: 500; margin-bottom: 1.1rem; }
+    .hero h1 { font-size: clamp(32px, 5vw, 44px); font-weight: 500; line-height: 1.15; color: var(--text-primary); margin-bottom: 1.25rem; }
+    .hero h1 em { font-style: normal; color: var(--coral); }
+    .hero p { font-size: 16px; line-height: 1.75; color: var(--text-secondary); max-width: 500px; }
+    .cta-row { display: flex; align-items: center; gap: 12px; margin-top: 2rem; flex-wrap: wrap; }
+    .btn-primary { background: var(--navy); color: #fff; border: none; padding: 12px 22px; border-radius: var(--radius-md); font-size: 14px; font-weight: 500; cursor: pointer; font-family: inherit; text-decoration: none; display: inline-block; transition: opacity 0.15s; }
+    .btn-primary:hover { opacity: 0.82; }
+    .btn-ghost { background: transparent; color: var(--text-secondary); border: 0.5px solid var(--border-medium); padding: 12px 18px; border-radius: var(--radius-md); font-size: 14px; cursor: pointer; font-family: inherit; text-decoration: none; display: inline-block; transition: background 0.15s; }
+    .btn-ghost:hover { background: var(--bg-secondary); }
+
+    .section { padding: 3rem 0; border-bottom: 0.5px solid var(--border); }
+    .section-label { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-tertiary); font-weight: 500; margin-bottom: 1.5rem; }
+
+    .problem-cards { display: flex; flex-direction: column; border: 0.5px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; }
+    .pcard { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 0.5px solid var(--border); }
+    .pcard:last-child { border-bottom: none; }
+    .pcard-left { padding: 1.4rem 1.5rem; border-right: 0.5px solid var(--border); background: var(--bg-secondary); }
+    .pcard-right { padding: 1.4rem 1.5rem; background: var(--bg); }
+    .pcard-tag { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--coral); font-weight: 500; margin-bottom: 0.5rem; display: flex; align-items: center; gap: 6px; }
+    .pcard-tag svg { width: 13px; height: 13px; stroke: var(--coral); fill: none; flex-shrink: 0; }
+    .pcard-left p { font-size: 14px; line-height: 1.6; color: var(--text-primary); font-weight: 500; }
+    .service-name { font-size: 13px; font-weight: 500; color: var(--text-primary); margin-bottom: 0.4rem; display: flex; align-items: center; gap: 7px; }
+    .service-name svg { width: 14px; height: 14px; stroke: var(--coral); fill: none; flex-shrink: 0; }
+    .pcard-right p { font-size: 13px; line-height: 1.65; color: var(--text-secondary); }
+
+    .steps-list { display: flex; flex-direction: column; }
+    .step { display: flex; gap: 1.25rem; padding: 1.25rem 0; border-bottom: 0.5px solid var(--border); }
+    .step:last-child { border-bottom: none; }
+    .step-num { font-size: 11px; color: var(--coral); font-weight: 500; min-width: 20px; padding-top: 3px; }
+    .step h4 { font-size: 15px; font-weight: 500; color: var(--text-primary); margin-bottom: 3px; }
+    .step p { font-size: 13px; color: var(--text-secondary); line-height: 1.6; }
+
+    .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+    .why-card { background: var(--bg-secondary); border-radius: var(--radius-md); padding: 1.1rem 1.2rem; }
+    .why-icon { width: 20px; height: 20px; stroke: var(--coral); fill: none; margin-bottom: 0.6rem; display: block; }
+    .why-card h4 { font-size: 14px; font-weight: 500; color: var(--text-primary); margin-bottom: 4px; }
+    .why-card p { font-size: 13px; color: var(--text-secondary); line-height: 1.55; }
+
+    .contact-section { padding: 3rem 0 4rem; }
+    .contact-section h2 { font-size: 24px; font-weight: 500; color: var(--text-primary); margin-bottom: 0.5rem; }
+    .contact-section > p { font-size: 15px; color: var(--text-secondary); margin-bottom: 2rem; line-height: 1.65; }
+
+    .contact-options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 1.5rem; }
+    .contact-card { border: 0.5px solid var(--border); border-radius: var(--radius-lg); padding: 1.25rem; background: var(--bg); text-decoration: none; display: block; transition: background 0.15s; }
+    .contact-card:hover { background: var(--bg-secondary); }
+    .contact-card-icon { width: 24px; height: 24px; margin-bottom: 0.75rem; display: block; fill: none; }
+    .contact-card-icon.wa { stroke: #25D366; }
+    .contact-card-icon.mail { stroke: var(--coral); }
+    .contact-card-icon.web { stroke: #185FA5; }
+    .contact-card h4 { font-size: 14px; font-weight: 500; color: var(--text-primary); margin-bottom: 3px; }
+    .contact-card p { font-size: 12px; color: var(--text-secondary); word-break: break-all; }
+    .contact-card .arrow { font-size: 12px; color: var(--text-tertiary); margin-top: 0.75rem; display: block; }
+
+    .form-wrap { border: 0.5px solid var(--border); border-radius: var(--radius-lg); padding: 1.75rem; background: var(--bg); }
+    .form-wrap h3 { font-size: 15px; font-weight: 500; color: var(--text-primary); margin-bottom: 1.5rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .form-group label { font-size: 12px; color: var(--text-secondary); font-weight: 500; }
+    .form-group input, .form-group textarea, .form-group select { width: 100%; font-family: inherit; font-size: 14px; padding: 9px 12px; border: 0.5px solid var(--border-medium); border-radius: var(--radius-md); background: var(--bg); color: var(--text-primary); outline: none; transition: border-color 0.15s; }
+    .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--navy); }
+    .form-group textarea { resize: vertical; min-height: 100px; line-height: 1.6; }
+    .form-submit { width: 100%; background: var(--navy); color: #fff; border: none; padding: 13px; border-radius: var(--radius-md); font-size: 14px; font-weight: 500; cursor: pointer; font-family: inherit; margin-top: 4px; transition: opacity 0.15s; }
+    .form-submit:hover { opacity: 0.85; }
+    .form-note { font-size: 12px; color: var(--text-tertiary); text-align: center; margin-top: 10px; }
+
+    .success-msg { display: none; text-align: center; padding: 2.5rem 1rem; }
+    .success-msg svg { width: 36px; height: 36px; stroke: #1D9E75; fill: none; margin: 0 auto 0.75rem; display: block; }
+    .success-msg h4 { font-size: 16px; font-weight: 500; color: var(--text-primary); margin-bottom: 0.4rem; }
+    .success-msg p { font-size: 14px; color: var(--text-secondary); }
+
+    footer { border-top: 0.5px solid var(--border); padding: 1.5rem 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    footer p { font-size: 13px; color: var(--text-tertiary); }
+    footer a { font-size: 13px; color: var(--text-tertiary); text-decoration: none; }
+    footer a:hover { color: var(--text-primary); }
+
+    @media (max-width: 560px) {
+      .pcard { grid-template-columns: 1fr; }
+      .pcard-left { border-right: none; border-bottom: 0.5px solid var(--border); }
+      .contact-options { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .hide-mobile { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="site">
+
+  <nav>
+    <a href="#" class="nav-name">Shevang</a>
+    <div class="nav-links">
+      <a href="#services" class="hide-mobile">Services</a>
+      <a href="#contact" class="hide-mobile">Contact</a>
+      <a href="https://shevang.webflow.io/" target="_blank" class="nav-cta">See my work ↗</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <p class="eyebrow">Design & Digital · Available for freelance</p>
+    <h1>Your business deserves<br>to <em>look as good</em><br>as it actually is.</h1>
+    <p>I'm Shevang — I help businesses fix the gap between what they offer and how they show up online. Websites, landing pages, UI, video, and branding that make the right people stop and pay attention.</p>
+    <div class="cta-row">
+      <a href="https://wa.me/917229002975?text=Hi%20Shevang%2C%20I%20found%20your%20site%20and%20wanted%20to%20discuss%20a%20project" target="_blank" class="btn-primary">Message me on WhatsApp ↗</a>
+      <a href="https://shevang.webflow.io/" target="_blank" class="btn-ghost">See my work</a>
+    </div>
+  </section>
+
+  <section class="section" id="services">
+    <p class="section-label">Problems I solve</p>
+    <div class="problem-cards">
+
+      <div class="pcard">
+        <div class="pcard-left">
+          <p class="pcard-tag">
+            <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            Website
+          </p>
+          <p>Your website looks outdated or doesn't explain what you do clearly enough for visitors to stay.</p>
+        </div>
+        <div class="pcard-right">
+          <p class="service-name">
+            <svg viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Custom Website
+          </p>
+          <p>Responsive, modern websites built in Webflow — clean structure, fast load, and a layout that guides visitors to act.</p>
+        </div>
+      </div>
+
+      <div class="pcard">
+        <div class="pcard-left">
+          <p class="pcard-tag">
+            <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            Leads
+          </p>
+          <p>You're running ads but visitors land and leave without booking, buying, or reaching out.</p>
+        </div>
+        <div class="pcard-right">
+          <p class="service-name">
+            <svg viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Landing Pages
+          </p>
+          <p>High-converting pages with sharp messaging, strong visuals, and a clear path to the action you want.</p>
+        </div>
+      </div>
+
+      <div class="pcard">
+        <div class="pcard-left">
+          <p class="pcard-tag">
+            <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+            App / Tool
+          </p>
+          <p>Your product or internal tool looks rough and makes users work harder than they should.</p>
+        </div>
+        <div class="pcard-right">
+          <p class="service-name">
+            <svg viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            UI Design
+          </p>
+          <p>Clean, usable interfaces for apps, dashboards, and tools — designed to reduce friction and look professional.</p>
+        </div>
+      </div>
+
+      <div class="pcard">
+        <div class="pcard-left">
+          <p class="pcard-tag">
+            <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+            Video
+          </p>
+          <p>You have footage sitting unused because it doesn't look polished enough to actually post.</p>
+        </div>
+        <div class="pcard-right">
+          <p class="service-name">
+            <svg viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Video Editing
+          </p>
+          <p>Polished edits for social, YouTube, and promos — fast-paced, on-brand, and ready to publish.</p>
+        </div>
+      </div>
+
+      <div class="pcard">
+        <div class="pcard-left">
+          <p class="pcard-tag">
+            <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8.56 2.75c4.37 6.03 6.02 9.42 8.03 17.72m2.54-15.38c-3.72 4.35-8.94 5.66-16.88 5.85m19.5 1.9c-3.5-.93-6.63-.82-8.94 0-2.58.92-5.01 2.86-7.44 6.32"/></svg>
+            Brand
+          </p>
+          <p>Your brand looks inconsistent across your website, socials, and materials — hard to look established.</p>
+        </div>
+        <div class="pcard-right">
+          <p class="service-name">
+            <svg viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Branding Visuals
+          </p>
+          <p>Logos, colour systems, and visual identity that make your brand instantly recognisable everywhere.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="section">
+    <p class="section-label">How it works</p>
+    <div class="steps-list">
+      <div class="step"><span class="step-num">01</span><div><h4>Tell me what's not working</h4><p>A quick message or call — you explain the problem, I ask the right questions. No jargon, no sales pitch.</p></div></div>
+      <div class="step"><span class="step-num">02</span><div><h4>I send a clear plan and price</h4><p>Scope, timeline, and cost upfront. You know exactly what you're getting before anything starts.</p></div></div>
+      <div class="step"><span class="step-num">03</span><div><h4>We build it together</h4><p>Regular updates, fast revisions, and a process that keeps you in control without overwhelming you.</p></div></div>
+      <div class="step"><span class="step-num">04</span><div><h4>You get something that works — and lasts</h4><p>Delivered clean, handed over properly, and built to grow with your business.</p></div></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <p class="section-label">Why work with me</p>
+    <div class="why-grid">
+      <div class="why-card">
+        <svg class="why-icon" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        <h4>Design that earns trust</h4>
+        <p>Every decision is made to make your business look credible and worth choosing.</p>
+      </div>
+      <div class="why-card">
+        <svg class="why-icon" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <h4>Fast without cutting corners</h4>
+        <p>Most projects delivered in 1–2 weeks. Speed is a feature, not a risk.</p>
+      </div>
+      <div class="why-card">
+        <svg class="why-icon" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <h4>Always in the loop</h4>
+        <p>No going quiet for days. You'll always know where things stand.</p>
+      </div>
+      <div class="why-card">
+        <svg class="why-icon" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="6" height="6" rx="1"/><rect x="16" y="3" width="6" height="6" rx="1"/><rect x="2" y="15" width="6" height="6" rx="1"/><rect x="16" y="15" width="6" height="6" rx="1"/><path d="M8 6h8M6 8v7M18 8v7M8 18h8"/></svg>
+        <h4>One person, everything done</h4>
+        <p>Web, design, video — no handoffs. One contact, all done.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact-section" id="contact">
+    <p class="section-label">Get in touch</p>
+    <h2>Let's figure out what you need.</h2>
+    <p>Tell me what's frustrating you about how your business looks online. I'll be honest about whether and how I can help.</p>
+
+    <div class="contact-options">
+      <a href="https://wa.me/917229002975?text=Hi%20Shevang%2C%20I%20found%20your%20site%20and%20wanted%20to%20discuss%20a%20project" target="_blank" class="contact-card">
+        <svg class="contact-card-icon wa" viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        <h4>WhatsApp</h4>
+        <p>+91 72290 02975</p>
+        <span class="arrow">Message me ↗</span>
+      </a>
+      <a href="mailto:shevang.io@outlook.com" class="contact-card">
+        <svg class="contact-card-icon mail" viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        <h4>Email</h4>
+        <p>shevang.io@outlook.com</p>
+        <span class="arrow">Send an email ↗</span>
+      </a>
+      <a href="https://shevang.webflow.io/" target="_blank" class="contact-card">
+        <svg class="contact-card-icon web" viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        <h4>Portfolio</h4>
+        <p>shevang.webflow.io</p>
+        <span class="arrow">See my work ↗</span>
+      </a>
+    </div>
+
+    <div class="form-wrap">
+      <h3>Or send me a message directly</h3>
+      <div id="form-inner">
+        <div class="form-row">
+          <div class="form-group"><label for="f-name">Your name</label><input type="text" id="f-name" placeholder="Alex Johnson"></div>
+          <div class="form-group"><label for="f-email">Your email</label><input type="email" id="f-email" placeholder="alex@company.com"></div>
+        </div>
+        <div class="form-group">
+          <label for="f-service">What do you need help with?</label>
+          <select id="f-service">
+            <option value="">Pick a service...</option>
+            <option>Custom Website</option>
+            <option>Landing Page</option>
+            <option>UI Design</option>
+            <option>Video Editing</option>
+            <option>Branding Visuals</option>
+            <option>Not sure yet</option>
+          </select>
+        </div>
+        <div class="form-group"><label for="f-msg">Tell me about your project</label><textarea id="f-msg" placeholder="What's the problem you're trying to solve? Any deadline or budget in mind?"></textarea></div>
+        <button class="form-submit" onclick="handleSubmit()">Send message →</button>
+        <p class="form-note">I reply within 24 hours · shevang.io@outlook.com</p>
+      </div>
+      <div class="success-msg" id="success-msg">
+        <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        <h4>Message sent!</h4>
+        <p>Thanks for reaching out. I'll get back to you within 24 hours.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Shevang</p>
+    <a href="https://shevang.webflow.io/" target="_blank">shevang.webflow.io ↗</a>
+  </footer>
+
+</div>
+
+<script>
+  function handleSubmit() {
+    const name = document.getElementById('f-name').value.trim();
+    const email = document.getElementById('f-email').value.trim();
+    const msg = document.getElementById('f-msg').value.trim();
+    if (!name || !email || !msg) {
+      alert('Please fill in your name, email, and project details.');
+      return;
+    }
+    document.getElementById('form-inner').style.display = 'none';
+    document.getElementById('success-msg').style.display = 'block';
+    const service = document.getElementById('f-service').value || 'Not specified';
+    const waText = encodeURIComponent('Hi Shevang! New enquiry from your website.\n\nName: ' + name + '\nEmail: ' + email + '\nService: ' + service + '\n\nProject: ' + msg);
+    setTimeout(() => { window.open('https://wa.me/917229002975?text=' + waText, '_blank'); }, 600);
+  }
+</script>
+
+</body>
+</html>
